@@ -1,0 +1,91 @@
+
+.auth-container.data-v-6cd4dd3d {
+  padding: 40rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+.title.data-v-6cd4dd3d {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 60rpx;
+}
+.avatar-wrapper.data-v-6cd4dd3d {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40rpx;
+  width: 100%;
+}
+.label.data-v-6cd4dd3d {
+  font-size: 32rpx;
+  color: #666;
+  width: 120rpx;
+}
+.avatar-btn.data-v-6cd4dd3d {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+.avatar-btn.data-v-6cd4dd3d::after {
+  border: none;
+}
+.avatar-img.data-v-6cd4dd3d {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+.choose-tip.data-v-6cd4dd3d {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 24rpx;
+  text-align: center;
+  padding: 10rpx;
+  border-radius: 0 0 80rpx 80rpx;
+}
+.nickname-wrapper.data-v-6cd4dd3d {
+  display: flex;
+  align-items: center;
+  margin-bottom: 60rpx;
+  width: 100%;
+}
+.nickname-input.data-v-6cd4dd3d {
+  flex: 1;
+  height: 80rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 10rpx;
+  padding: 0 20rpx;
+  font-size: 32rpx;
+  /* 模拟微信小程序type="nickname"的样式 */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* 针对微信小程序平台的特殊样式 */
+.nickname-input.data-v-6cd4dd3d {
+  /* 微信小程序中type="nickname"的输入框样式 */
+  padding-right: 40rpx;
+}
+.confirm-btn.data-v-6cd4dd3d {
+  width: 100%;
+  height: 80rpx;
+  font-size: 32rpx;
+  margin-bottom: 20rpx;
+  background-color: #007AFF;
+  color: #fff;
+}
+.cancel-btn.data-v-6cd4dd3d {
+  width: 100%;
+  height: 80rpx;
+  font-size: 32rpx;
+  border-color: #007AFF;
+  color: #007AFF;
+}

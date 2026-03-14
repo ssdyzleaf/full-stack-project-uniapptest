@@ -1,0 +1,24 @@
+<!-- 占位元素：与导航栏等高，用于填充页面底部空间 -->
+<view class="tab-bar-placeholder" ></view>
+
+<!-- 底部导航栏（原有逻辑不变） -->
+<view class="tab-bar">
+  <view class="tab-item" bindtap="navToHome">
+    <text class="tab-text {{active === 'home' ? 'active' : ''}}">首页</text>
+  </view>
+  <view class="tab-item" bindtap="navToNews">
+  <text class="tab-text {{active === 'news' ? 'active' : ''}}">新闻</text>
+</view>
+  <view class="tab-item" bindtap="navToGoods">
+  <text class="tab-text {{active === 'goods' ? 'active' : ''}}">商品</text>
+</view>
+  <view class="tab-item" bindtap="navToMine">
+    <text class="tab-text {{active === 'mine' ? 'active' : ''}}">我的</text>
+  </view>
+  <view class="tab-item" bindtap="navToMap">
+    <text class="tab-text {{active === 'map' ? 'active' : ''}}">地图</text>
+  </view>
+  <view class="tab-item" bindtap="navToVanttest">
+    <text class="tab-text {{active === 'vanttest' ? 'active' : ''}}">组件测试</text>
+  </view>
+</view>

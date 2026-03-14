@@ -1,0 +1,42 @@
+<!--pages/auth/auth.wxml-->
+<view class="auth-container">
+  <text class="title">完善您的个人信息</text>
+  <block wx:if="{{canIUseNicknameComp }}">
+  <!-- 1. 选择头像：open-type="chooseAvatar" 是核心 -->
+  <view class="avatar-wrapper">
+    <text class="label">头像：</text>
+    <button
+      open-type="chooseAvatar"
+      bindchooseavatar="onChooseAvatar"
+      class="avatar-btn"
+    >
+      <image
+        src="{{userinfo.avatarUrl || 'https://cravatar.cn/wp-content/uploads/sites/9/2021/07/4.png'}}"
+        mode="aspectFill"
+        class="avatar-img"
+      ></image>
+      <text wx:if="{{!avatarUrl}}" class="choose-tip">点击选择头像</text>
+    </button>
+  </view>
+
+  <!-- 2. 昵称输入：type="nickname" 自动填充微信昵称 -->
+  <view class="nickname-wrapper">
+    <text class="label">昵称：</text>
+    <input
+      type="nickname"
+      placeholder="请输入您的昵称（自动填充微信昵称）"
+      bindinput="onInputNickName"
+      value="{{nickName}}"
+      class="nickname-input"
+    />
+  </view>
+</block>
+<block wx:else>
+        <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile"> 获取头像昵称 </button>
+        <view wx:else> 请使用2.10.4及以上版本基础库 </view>
+      </block>
+
+  <!-- 3. 操作按钮 -->
+  <button bindtap="onConfirm" class="confirm-btn">确认</button>
+  <button bindtap="onCancel" class="cancel-btn" plain>取消</button>
+</view>

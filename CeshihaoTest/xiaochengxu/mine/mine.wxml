@@ -1,0 +1,25 @@
+<!--pages/mine/mine.wxml-->
+<view class="icontainer">
+  <!-- 新增用户信息展示区域（头像+昵称） -->
+  <view class="user-info">
+    <image 
+      class="user-avatar" 
+      src="{{logindata.userinfo.avatarUrl || 'https://cravatar.cn/wp-content/uploads/sites/9/2021/07/4.png'}}" 
+      mode="aspectFill"
+    ></image>
+    <view class="user-nickname">{{logindata.userinfo.nickName || '未设置昵称'}}</view>
+  </view>
+
+  <view class="itishi">
+    <text>hello {{logindata.userinfo.nickName}}, openid:{{logindata.openid}}</text>
+  </view>
+  <view class="itishi">
+    <text>token: {{logindata.token}}</text>
+  </view>
+
+  <view class="itishi">
+    <button bind:tap="ValidateTokenRequest">验证token请求</button>
+  </view>
+</view>
+<!-- 自定义底部导航组件 -->
+<custom-tab-bar active="home" id="customTabBar"/>

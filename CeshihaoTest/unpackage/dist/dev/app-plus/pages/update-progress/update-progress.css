@@ -1,0 +1,79 @@
+
+.update-container[data-v-a21582d5] {
+	width: 100%;
+	height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #F5F5F5;
+}
+.update-content[data-v-a21582d5] {
+	width: 80%;
+	max-width: 400px;
+	background-color: #FFFFFF;
+	border-radius: 0.5rem;
+	padding: 1.875rem 1.25rem;
+	box-shadow: 0 0.125rem 0.625rem rgba(0, 0, 0, 0.1);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.icon-container[data-v-a21582d5] {
+	width: 3.75rem;
+	height: 3.75rem;
+	background: linear-gradient(135deg, #007AFF, #00C6FF);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 1.25rem;
+}
+.icon[data-v-a21582d5] {
+	font-size: 1.875rem;
+}
+.title[data-v-a21582d5] {
+	font-size: 1.125rem;
+	font-weight: bold;
+	color: #333333;
+	margin-bottom: 1.875rem;
+}
+.progress-container[data-v-a21582d5] {
+	width: 100%;
+	margin-bottom: 0.9375rem;
+}
+.progress-bar[data-v-a21582d5] {
+	width: 100%;
+}
+.progress-text[data-v-a21582d5] {
+	font-size: 1.5rem;
+	font-weight: bold;
+	color: #007AFF;
+	margin-bottom: 0.9375rem;
+}
+.status-text[data-v-a21582d5] {
+	font-size: 0.875rem;
+	color: #666666;
+	margin-bottom: 0.625rem;
+}
+.size-text[data-v-a21582d5] {
+	font-size: 0.75rem;
+	color: #999999;
+	margin-bottom: 1.25rem;
+}
+.cancel-btn[data-v-a21582d5] {
+	width: 100%;
+	height: 2.5rem;
+	background-color: #FFFFFF;
+	border: 0.0625rem solid #E5E5E5;
+	border-radius: 1.25rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.cancel-btn uni-text[data-v-a21582d5] {
+	font-size: 0.875rem;
+	color: #666666;
+}
+.cancel-btn[data-v-a21582d5]:active {
+	background-color: #F5F5F5;
+}

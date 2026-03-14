@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试 GetCategory API</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .response {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>测试 GetCategory API</h1>
+        <div class="form-group">
+            <label for="categoryId">分类ID：</label>
+            <input type="number" id="categoryId" placeholder="请输入分类ID" value="1">
+        </div>
+        <button id="testButton">测试 GetCategory</button>
+        <div class="response" id="response"></div>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#testButton').click(function() {
+                const categoryId = $('#categoryId').val();
+                if (!categoryId) {
+                    alert('请输入分类ID');
+                    return;
+                }
+
+                $('#response').text('正在请求...');
+
+                // 发送请求到 GetCategory API
+                $.ajax({
+                    url: '/api/categories/default.aspx/GetCategory',
+                    type: 'POST',
+                    contentType: 'application/json; charset=utf-8',
+                    data: JSON.stringify({ id: parseInt(categoryId) }),
+                    success: function(response) {
+                        $('#response').text(JSON.stringify(response, null, 2));
+                    },
+                    error: function(xhr, status, error) {
+                        $('#response').text('错误：' + error + '\n状态：' + status + '\n响应：' + xhr.responseText);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

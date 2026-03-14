@@ -1,0 +1,3 @@
+调用ES6的Promise.then（）将异步方法可以按顺序一步一步执行。文件夹里面是github的源码。已经将bluebird.js单独拿出，引用这个文件所有的浏览器就会支持Promise.then（）
+
+https://github.com/petkaantonov/bluebird

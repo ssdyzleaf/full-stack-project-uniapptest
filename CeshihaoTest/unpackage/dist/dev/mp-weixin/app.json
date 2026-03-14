@@ -1,0 +1,28 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/news-list/news-list",
+    "pages/GetUserinfo/GetUserinfo",
+    "pages/mine/mine",
+    "pages/info/info",
+    "pages/phone-login/phone-login",
+    "pages/wechat-login/wechat-login",
+    "pages/quick-login/quick-login",
+    "pages/update-progress/update-progress"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "您的位置信息将用于提供基于位置的服务"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "usingComponents": {}
+}

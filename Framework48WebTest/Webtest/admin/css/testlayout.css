@@ -1,0 +1,177 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+        }
+        
+        /* 顶部导航栏 */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background-color: #333;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .top-nav h1 {
+            display: inline-block;
+            margin: 0;
+            font-size: 20px;
+            vertical-align: middle;
+        }
+        
+        /* 菜单隐藏/显示切换按钮 */
+        .menu-toggle-btn {
+            background-color: transparent;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 5px;
+            margin-right: 10px;
+            transition: transform 0.3s;
+            vertical-align: middle;
+        }
+        
+        .menu-toggle-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        /* 左侧菜单 */
+        .sidebar {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 250px;
+            height: calc(100vh - 60px);
+            background-color: #1a202c;
+            color: white;
+            overflow-y: auto;
+            z-index: 999;
+            transition: width 0.3s ease;
+        }
+        
+        /* 左侧菜单隐藏状态 */
+        .sidebar.collapsed {
+            width: 0;
+            overflow: hidden;
+        }
+        
+        .sidebar ul {
+            list-style-type: none;
+        }
+        
+        .sidebar > ul > li {
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        /* 主菜单链接 */
+        .sidebar > ul > li > a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-size: 16px;
+        }
+        
+        /* 菜单项图标样式 */
+        .sidebar > ul > li > a i {
+            margin-right: 12px;
+            width: 16px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .sidebar > ul > li > a:hover {
+            background-color: #2d3748;
+        }
+        
+        /* 子菜单样式 */
+        .submenu {
+            background-color: #2d3748;
+            display: none;
+        }
+        
+        .submenu.open {
+            display: block;
+        }
+        
+        .submenu > li {
+            border-bottom: 1px solid #455a64;
+        }
+        
+        .submenu > li:last-child {
+            border-bottom: none;
+        }
+        
+        /* 子菜单链接 - 更小的样式 */
+        .submenu a {
+            display: block;
+            padding: 10px 20px 10px 40px; /* 增加左侧内边距以区分层次 */
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 14px; /* 更小的字体 */
+            background-color: #2d3748;
+        }
+        
+        /* 子菜单悬停效果 */
+        .submenu a:hover {
+            background-color: #374151;
+            color: #e3f2fd;
+            padding-left: 45px; /* 悬停时轻微缩进 */
+        }
+        
+        /* 菜单展开/折叠图标 */
+        .menu-toggle {
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+        
+        .menu-toggle.open {
+            transform: rotate(90deg);
+        }
+        
+        /* 活动菜单项 */
+        .sidebar a.active {
+            background-color: #3498db;
+            font-weight: bold;
+        }
+        
+        /* 右侧内容区 */
+        .main-content {
+            margin-left: 250px;
+            margin-top: 60px;
+            padding: 20px;
+            min-height: calc(100vh - 60px);
+            background-color: #f0f2f5;
+            transition: margin-left 0.3s ease;
+        }
+        
+        /* 菜单隐藏时的内容区样式 */
+        .sidebar.collapsed ~ .main-content {
+            margin-left: 0;
+        }
+        
+        /* 内容容器 */
+        .content-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }

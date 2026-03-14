@@ -1,0 +1,6 @@
+# Visual Studio 缓存
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates

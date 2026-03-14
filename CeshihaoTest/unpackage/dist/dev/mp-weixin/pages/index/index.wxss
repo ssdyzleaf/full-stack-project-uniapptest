@@ -1,0 +1,76 @@
+
+.msg{
+		
+		margin-top: 20rpx;
+}
+.content {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding-bottom: 120rpx; /* 为底部导航栏留出空间 */
+}
+.logo {
+		height: 200rpx;
+		width: 200rpx;
+		margin-top: 200rpx;
+		margin-left: auto;
+		margin-right: auto;
+		margin-bottom: 50rpx;
+}
+.text-area {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 60rpx;
+}
+.title {
+		font-size: 36rpx;
+		color: #8f8f94;
+		margin-bottom: 20rpx;
+}
+.welcome {
+		font-size: 42rpx;
+		color: #333;
+		font-weight: bold;
+}
+.btn-flex{
+	width: 100%;
+	display: flex;
+	align-items: center;
+}
+.btn {
+		width:40%;
+		height: 80rpx;
+		font-size: 32rpx;
+}
+.location-info {
+		margin-top: 40rpx;
+		padding: 30rpx;
+		background-color: #f5f5f5;
+		border-radius: 10rpx;
+		width: 90%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+}
+.location-label {
+		font-size: 32rpx;
+		color: #666;
+		margin-bottom: 20rpx;
+}
+.location-text {
+		font-size: 28rpx;
+		color: #333;
+		text-align: center;
+}
+.location-btn {
+		margin-top: 30rpx;
+		width: 60%;
+		height: 80rpx;
+		font-size: 32rpx;
+		background-color: #007AFF;
+		color: #FFFFFF;
+		border-radius: 40rpx;
+}

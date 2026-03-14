@@ -1,0 +1,72 @@
+## 产品销售系统数据库表关系图
+
+### 表结构说明
+
+#### 1. 核心表
+- **categories** (分类表)
+  - id (PK)
+  - name, description, parent_id, sort_order, created_at, updated_at
+
+- **products** (产品表)
+  - id (PK)
+  - name, description, price, category_id (FK), stock, remaining_stock, sold_count, listing_date, is_active, created_at, updated_at
+
+- **attributes** (属性表)
+  - id (PK)
+  - name, description, sort_order, created_at, updated_at
+
+- **attribute_values** (属性值表)
+  - id (PK)
+  - attribute_id (FK), value, sort_order, created_at, updated_at
+
+- **product_attributes** (产品属性关联表)
+  - id (PK)
+  - product_id (FK), attribute_id (FK), attribute_value_id (FK), created_at
+
+- **cart** (购物车表)
+  - id (PK)
+  - user_id, product_id (FK), quantity, created_at, updated_at
+
+- **cart_attributes** (购物车属性关联表)
+  - id (PK)
+  - cart_id (FK), attribute_id (FK), attribute_value_id (FK), created_at
+
+- **orders** (订单表)
+  - id (PK)
+  - order_no, user_id, total_amount, status, payment_method, transaction_id, created_at, updated_at
+
+- **order_details** (订单详情表)
+  - id (PK)
+  - order_id (FK), product_id (FK), quantity, price, created_at
+
+- **product_images** (产品图片表)
+  - id (PK)
+  - product_id (FK), image_url, is_main, sort_order, created_at
+
+### 关联关系
+- **categories → products**: 一对多 (一个分类包含多个产品)
+- **products → product_images**: 一对多 (一个产品有多个图片)
+- **attributes → attribute_values**: 一对多 (一个属性有多个属性值)
+- **products → product_attributes**: 一对多 (一个产品有多个属性关联)
+- **attributes → product_attributes**: 一对多 (一个属性可以关联到多个产品)
+- **attribute_values → product_attributes**: 一对多 (一个属性值可以关联到多个产品)
+- **products → cart**: 一对多 (一个产品可以被多个用户添加到购物车)
+- **cart → cart_attributes**: 一对多 (一个购物车项可以有多个属性)
+- **attributes → cart_attributes**: 一对多 (一个属性可以出现在多个购物车项中)
+- **attribute_values → cart_attributes**: 一对多 (一个属性值可以出现在多个购物车项中)
+- **orders → order_details**: 一对多 (一个订单包含多个订单详情)
+- **products → order_details**: 一对多 (一个产品可以出现在多个订单中)
+
+### 关系图布局
+- 分类表和产品表在顶部
+- 属性相关表在左侧
+- 购物车相关表在右侧
+- 订单相关表在底部
+- 产品图片表在产品表下方
+
+### 设计要求
+- 使用ER图标准符号
+- 清晰标注主键和外键
+- 用连线表示表之间的关联关系
+- 适当标注关联类型 (一对多)
+- 整体布局美观，便于理解

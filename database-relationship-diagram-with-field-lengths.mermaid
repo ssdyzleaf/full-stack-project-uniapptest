@@ -1,0 +1,112 @@
+
+erDiagram
+    categories "分类表，存储产品分类信息" {
+        int id PK "分类ID，主键，自增"
+        string name(100) "分类名称"
+        string description(500) "分类描述"
+        int parent_id "父分类ID，用于构建分类层级结构"
+        int sort_order "排序顺序，数值越小越靠前"
+        datetime created_at "创建时间"
+        datetime updated_at "更新时间"
+    }
+
+    products "产品表，存储产品基本信息" {
+        int id PK "产品ID，主键，自增"
+        string name(200) "产品名称"
+        string description(max) "产品描述"
+        decimal price(18,2) "产品价格"
+        int category_id FK "分类ID，外键关联categories表"
+        int stock "总库存数量"
+        int remaining_stock "剩余库存数量"
+        int sold_count "已销售数量"
+        datetime listing_date "上架日期"
+        boolean is_active "是否上架，true表示上架，false表示下架"
+        datetime created_at "创建时间"
+        datetime updated_at "更新时间"
+    }
+
+    attributes "属性表，存储产品属性定义" {
+        int id PK "属性ID，主键，自增"
+        string name(100) "属性名称，如颜色、尺寸、材质等"
+        string description(500) "属性描述"
+        int sort_order "排序顺序，数值越小越靠前"
+        datetime created_at "创建时间"
+        datetime updated_at "更新时间"
+    }
+
+    attribute_values "属性值表，存储属性的具体值" {
+        int id PK "属性值ID，主键，自增"
+        int attribute_id FK "属性ID，外键关联attributes表"
+        string value(100) "属性值，如红色、蓝色、S、M、L等"
+        int sort_order "排序顺序，数值越小越靠前"
+        datetime created_at "创建时间"
+        datetime updated_at "更新时间"
+    }
+
+    product_attributes "产品属性关联表，建立产品与属性的多对多关系" {
+        int id PK "关联ID，主键，自增"
+        int product_id FK "产品ID，外键关联products表"
+        int attribute_id FK "属性ID，外键关联attributes表"
+        int attribute_value_id FK "属性值ID，外键关联attribute_values表"
+        datetime created_at "创建时间"
+    }
+
+    cart "购物车表，存储用户的购物车信息" {
+        int id PK "购物车项ID，主键，自增"
+        string user_id(100) "用户ID，可以是微信openid或其他用户标识"
+        int product_id FK "产品ID，外键关联products表"
+        int quantity "商品数量"
+        datetime created_at "创建时间"
+        datetime updated_at "更新时间"
+    }
+
+    cart_attributes "购物车属性关联表，存储用户在购物车中选择的商品属性" {
+        int id PK "关联ID，主键，自增"
+        int cart_id FK "购物车项ID，外键关联cart表"
+        int attribute_id FK "属性ID，外键关联attributes表"
+        int attribute_value_id FK "属性值ID，外键关联attribute_values表"
+        datetime created_at "创建时间"
+    }
+
+    orders "订单表，存储订单基本信息" {
+        int id PK "订单ID，主键，自增"
+        string order_no(50) "订单号，唯一标识"
+        string user_id(100) "用户ID，可以是微信openid或其他用户标识"
+        decimal total_amount(18,2) "订单总金额"
+        string status(20) "订单状态：pending-待付款，paid-已付款，shipped-已发货，completed-已完成，cancelled-已取消"
+        string payment_method(50) "支付方式，如微信支付、支付宝等"
+        string transaction_id(100) "交易ID，支付平台返回的交易流水号"
+        datetime created_at "创建时间"
+        datetime updated_at "更新时间"
+    }
+
+    order_details "订单详情表，存储订单中的商品明细" {
+        int id PK "订单详情ID，主键，自增"
+        int order_id FK "订单ID，外键关联orders表"
+        int product_id FK "产品ID，外键关联products表"
+        int quantity "商品数量"
+        decimal price(18,2) "商品价格，下单时的价格"
+        datetime created_at "创建时间"
+    }
+
+    product_images "产品图片表，存储产品图片信息" {
+        int id PK "图片ID，主键，自增"
+        int product_id FK "产品ID，外键关联products表"
+        string image_url(500) "图片URL地址"
+        boolean is_main "是否为主图，true表示主图，false表示非主图"
+        int sort_order "排序顺序，数值越小越靠前"
+        datetime created_at "创建时间"
+    }
+
+    categories ||--o{ products : "一对多：一个分类包含多个产品"
+    products ||--o{ product_images : "一对多：一个产品有多个图片"
+    attributes ||--o{ attribute_values : "一对多：一个属性有多个属性值"
+    products ||--o{ product_attributes : "一对多：一个产品有多个属性关联"
+    attributes ||--o{ product_attributes : "一对多：一个属性可以关联到多个产品"
+    attribute_values ||--o{ product_attributes : "一对多：一个属性值可以关联到多个产品"
+    products ||--o{ cart : "一对多：一个产品可以被多个用户添加到购物车"
+    cart ||--o{ cart_attributes : "一对多：一个购物车项可以有多个属性"
+    attributes ||--o{ cart_attributes : "一对多：一个属性可以出现在多个购物车项中"
+    attribute_values ||--o{ cart_attributes : "一对多：一个属性值可以出现在多个购物车项中"
+    orders ||--o{ order_details : "一对多：一个订单包含多个订单详情"
+    products ||--o{ order_details : "一对多：一个产品可以出现在多个订单中"

@@ -1,0 +1,126 @@
+
+.container[data-v-a9602069] {
+  flex: 1;
+  min-height: 100vh;
+  background-color: #fff;
+}
+.login-content[data-v-a9602069] {
+  padding: 1.25rem 0.9375rem;
+}
+.header[data-v-a9602069] {
+  margin-bottom: 1.875rem;
+}
+.back-btn[data-v-a9602069] {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+.back-icon[data-v-a9602069] {
+  font-size: 1.125rem;
+  color: #333;
+}
+.login-body[data-v-a9602069] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.app-info[data-v-a9602069] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+.app-icon[data-v-a9602069] {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.9375rem;
+  overflow: hidden;
+  margin-bottom: 0.9375rem;
+  background-color: #f5f5f5;
+}
+.app-icon uni-image[data-v-a9602069] {
+  width: 100%;
+  height: 100%;
+}
+.app-name[data-v-a9602069] {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #333;
+}
+.auth-info[data-v-a9602069] {
+  width: 100%;
+  margin-bottom: 1.875rem;
+}
+.auth-title[data-v-a9602069] {
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 0.625rem;
+  text-align: center;
+}
+.auth-item[data-v-a9602069] {
+  font-size: 0.75rem;
+  color: #999;
+  text-align: center;
+}
+.login-btn-container[data-v-a9602069] {
+  width: 100%;
+  margin-bottom: 0.9375rem;
+}
+.login-btn[data-v-a9602069] {
+  width: 100%;
+  height: 2.8125rem;
+  line-height: 2.8125rem;
+  font-size: 1rem;
+  color: #fff;
+  background-color: #07C160;
+  border-radius: 0.46875rem;
+}
+.login-btn.disabled[data-v-a9602069] {
+  background-color: #c0c4cc;
+  color: #fff;
+}
+.hidden-button[data-v-a9602069] {
+  display: none;
+}
+.skip-btn-container[data-v-a9602069] {
+  width: 100%;
+  margin-bottom: 1.25rem;
+}
+.skip-btn[data-v-a9602069] {
+  width: 100%;
+  height: 2.8125rem;
+  line-height: 2.8125rem;
+  font-size: 1rem;
+  color: #333;
+  background-color: #fff;
+  border: 0.0625rem solid #e5e5e5;
+  border-radius: 0.46875rem;
+}
+.agreement[data-v-a9602069] {
+  width: 100%;
+  margin-bottom: 0.9375rem;
+}
+.checkbox-label[data-v-a9602069] {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #666;
+  flex-wrap: wrap;
+}
+.checkbox-label uni-checkbox[data-v-a9602069] {
+  margin-right: 0.3125rem;
+  transform: scale(0.8);
+}
+.agreement-link[data-v-a9602069] {
+  color: #1989fa;
+  margin: 0 0.15625rem;
+}
+.sms-login[data-v-a9602069] {
+  text-align: center;
+}
+.sms-login-link[data-v-a9602069] {
+  font-size: 0.75rem;
+  color: #1989fa;
+}
+
+

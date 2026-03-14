@@ -1,0 +1,1 @@
+<view class="container"><view class="info-content"><text class="info-text">{{a}}</text></view><view class="btn-area"><button class="btn" type="primary" bindtap="{{b}}">返回首页</button></view></view>
